@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { ItemMenu } from '@/content/tipos';
 import { Icone } from '@/components/ui/Icone';
 import { Botao } from '@/components/ui/Botao';
+import { Busca, type ItemBusca } from './Busca';
 import { estaAtivo } from './NavPrincipal';
 import { cx } from '@/lib/cx';
 
@@ -13,12 +14,12 @@ type Props = {
   itens: ItemMenu[];
   logo: ReactNode;
   redes: { rotulo: string; href: string; icone: 'instagram' | 'whatsapp' | 'email' }[];
-  busca: ReactNode;
+  indiceBusca: ItemBusca[];
   linkCursos?: boolean;
 };
 
 /** Menu do celular e tablet: <dialog> nativo (fecha com Esc e prende o foco). */
-export function MenuCelular({ itens, logo, redes, busca, linkCursos = false }: Props) {
+export function MenuCelular({ itens, logo, redes, indiceBusca, linkCursos = false }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const fechar = useRef<HTMLButtonElement>(null);
   const caminho = usePathname() ?? '/';
@@ -99,7 +100,7 @@ export function MenuCelular({ itens, logo, redes, busca, linkCursos = false }: P
 
           <div className="mt-auto grid gap-5">
             <div className="flex items-center gap-3">
-              {busca}
+              <Busca indice={indiceBusca} className="border border-white/30 text-white hover:bg-white/10" />
               <span className="text-sm text-white/70">Buscar no site</span>
             </div>
             <Botao href="/apoie/" seta className="justify-self-start">

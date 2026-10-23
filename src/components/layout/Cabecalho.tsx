@@ -56,7 +56,7 @@ export function Cabecalho() {
               linkCursos={cursosConfigurado}
               logo={<Logo tom="branco" className="h-full" />}
               redes={redes}
-              busca={<Busca indice={indice} className="border border-white/30 text-white hover:bg-white/10" />}
+              indiceBusca={indice}
             />
           </div>
         </div>
