@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 const pendenciasDoProjeto: Record<SlugProjeto, IdPendencia[]> = {
-  'beco-da-mina': ['imprensa', 'fotos-alta-resolucao'],
-  'trancando-o-futuro': ['trancando-nome', 'trancando-agenda'],
-  'tranca-amiga': ['tranca-amiga-como-participar'],
-  'sarau-trancado': ['sarau-descricao', 'textos-design'],
+  'beco-da-mina': ['fotos-alta-resolucao'],
+  'trancando-o-futuro': ['trancando-agenda'],
+  'tranca-amiga': [],
+  'sarau-trancado': [],
 };
 
 export default async function PaginaProjeto({ params }: Params) {

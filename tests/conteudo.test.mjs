@@ -48,7 +48,7 @@ test('home: menu, pilares e impacto do design aprovado', () => {
     menuPrincipal.map((m) => m.rotulo),
     ['Início', 'Instituto', 'Projetos', 'Impacto', 'Agenda', 'Notícias', 'Galeria', 'Apoie', 'Contato'],
   );
-  assert.equal(pilares.length, 5);
+  assert.equal(pilares.length, 4);
   assert.deepEqual(
     impactoQualitativo.map((i) => i.titulo),
     ['Educação', 'Comunidade', 'Cultura', 'Oportunidades'],

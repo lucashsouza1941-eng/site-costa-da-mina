@@ -19,7 +19,14 @@ export const instituto = {
     distrito: 'Cidade Ademar',
     cidade: 'São Paulo',
     uf: 'SP',
+    cep: '04653-090',
   },
+
+  /** Horário de atendimento confirmado pelo Instituto. */
+  horario: 'Terça a quinta, das 10h às 17h',
+
+  /** Data de fundação (AAAA-MM-DD), confirmada pelo Instituto. */
+  fundacao: '2025-08-13',
 
   email: 'contato.costadamina@gmail.com',
   whatsapp: {
@@ -28,8 +35,8 @@ export const instituto = {
   },
 
   cnpj: '62.212.632/0001-76',
-  /** A chave PIX só é exibida depois que o Instituto confirmar (pendência pix-validacao). */
-  pixValidado: false,
+  /** Chave PIX = CNPJ, confirmada pelo Instituto como ativa e em nome da organização. */
+  pixValidado: true,
 
   redes: {
     instagram: { usuario: 'instituto.costadamina', url: 'https://www.instagram.com/instituto.costadamina/' },
@@ -40,10 +47,11 @@ export const instituto = {
     nome: 'Helaine Cristina',
     papel: 'Trancista e presidente do Instituto',
     salao: 'Helaine Tranças',
+    federacao: 'Federação dos Cabeleireiros e Similares de São Paulo (FEPCSSP)',
   },
 } as const;
 
-export const enderecoCompleto = `${instituto.endereco.logradouro} – ${instituto.endereco.bairro} – ${instituto.endereco.distrito} – ${instituto.endereco.cidade}/${instituto.endereco.uf}`;
+export const enderecoCompleto = `${instituto.endereco.logradouro} – ${instituto.endereco.bairro} – ${instituto.endereco.distrito} – ${instituto.endereco.cidade}/${instituto.endereco.uf} – CEP ${instituto.endereco.cep}`;
 
 export const linkWhatsApp = (mensagem?: string) =>
   `https://wa.me/${instituto.whatsapp.numero}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ''}`;

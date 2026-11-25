@@ -6,6 +6,7 @@ import { Pendente } from '@/components/ui/Desenvolvimento';
 import { Coroa, Pincelada } from '@/components/ui/Ornamentos';
 import { imagem } from '@/content/acervo';
 import { instituto, metas, enderecoCompleto } from '@/content/instituto';
+import { dataPorExtensoLonga } from '@/lib/datas';
 import { metadados } from '@/lib/seo';
 
 export const metadata = metadados({
@@ -14,8 +15,8 @@ export const metadata = metadados({
   caminho: '/instituto/',
 });
 
-// Visão, valores e equipe não existem no site anterior: entram aqui quando o
-// Instituto enviar (pendência "visao-valores-equipe"). Listas vazias = seção oculta.
+// Visão, valores e equipe: o Instituto preferiu não publicar por enquanto.
+// Listas vazias = seção oculta.
 const visao: string | null = null;
 const valores: string[] = [];
 const equipe: { nome: string; papel: string }[] = [];
@@ -91,7 +92,7 @@ export default function PaginaInstituto() {
                 caminhos reais de desenvolvimento coletivo.
               </p>
             </Prosa>
-            <Pendente id="ano-fundacao" />
+            <p className="mt-4 font-heading font-semibold text-text">Fundado em {dataPorExtensoLonga(instituto.fundacao)}.</p>
           </div>
           <div className="relative aspect-[855/540] overflow-hidden rounded-card shadow-card">
             <Image src={territorio.src} alt={territorio.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
@@ -130,7 +131,6 @@ export default function PaginaInstituto() {
             )}
           </div>
         )}
-        <Pendente id="visao-valores-equipe" />
       </Secao>
 
       <section id="fundadora" aria-labelledby="titulo-fundadora" className="section-y-sm overflow-hidden">
@@ -151,8 +151,8 @@ export default function PaginaInstituto() {
                 dessa trajetória está {instituto.fundadora.nome}, empresária local, ativista social e fundadora do Instituto.
               </p>
               <p>
-                Trancista com mais de 30 anos de experiência, reconhecida por sua atuação e conexão com uma federação internacional da
-                área, Helaine é uma mulher preta e periférica que aprendeu a trançar ainda na infância com sua mãe. Ao longo dos anos,
+                Trancista com mais de 30 anos de experiência, reconhecida por sua atuação e conexão com a {instituto.fundadora.federacao},
+                Helaine é uma mulher preta e periférica que aprendeu a trançar ainda na infância com sua mãe. Ao longo dos anos,
                 acolheu em sua cadeira inúmeras pessoas e histórias, evidenciando a potência das raízes como base para o florescimento.
               </p>
               <p>
@@ -160,7 +160,6 @@ export default function PaginaInstituto() {
                 Mina, representando o encontro entre ancestralidade, identidade e futuro.
               </p>
             </Prosa>
-            <Pendente id="federacao" />
             <Pendente id="identificacao-pessoas" />
           </div>
         </div>
@@ -225,8 +224,6 @@ export default function PaginaInstituto() {
               <dt className="font-semibold text-text">Contato</dt>
               <dd className="text-muted [overflow-wrap:anywhere]">{instituto.email}</dd>
             </dl>
-            <Pendente id="nome-juridico" />
-            <Pendente id="transparencia-documentos" />
             <div className="mt-6 flex flex-wrap gap-3">
               <Botao href="/projetos/" variante="roxo" seta>
                 Conheça os projetos

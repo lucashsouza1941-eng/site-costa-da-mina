@@ -71,7 +71,8 @@ export default function PaginaPrivacidade() {
               nunca é publicada no site. Toda alteração feita pela equipe fica registrada com data, responsável e motivo.
             </p>
             <p>
-              <strong>Serviços utilizados:</strong> os dados ficam em um banco de dados contratado de um provedor de nuvem (Supabase).
+              <strong>Serviços utilizados:</strong> os dados ficam em um banco de dados contratado de um provedor de nuvem (Supabase), em servidor localizado em São
+              Paulo.
               Para impedir envios automáticos, o formulário usa uma verificação anti-robô (Cloudflare Turnstile), que pode tratar dados
               técnicos de navegação, como o endereço IP. Para limitar tentativas repetidas, guardamos por até um dia apenas um código
               cifrado derivado do endereço IP, nunca o endereço em si.
@@ -80,8 +81,11 @@ export default function PaginaPrivacidade() {
               <strong>Seus direitos:</strong> você pode pedir a correção ou a exclusão dos seus dados pelo e-mail abaixo. Na exclusão, seus
               dados pessoais são apagados e os registros de presença continuam apenas como números, sem identificação.
             </p>
-            <Pendente id="retencao-cursos" />
-            <Pendente id="regiao-dados" />
+            <p>
+              <strong>Por quanto tempo guardamos:</strong> os dados das inscrições ficam guardados até 6 meses depois do término do curso.
+              Passado esse prazo, a equipe do Instituto apaga os dados pessoais, e os registros de presença continuam apenas como números,
+              sem identificação.
+            </p>
           </section>
 
           <section>

@@ -9,5 +9,8 @@ export const mesAbreviado = (iso: string) =>
 export const dataPorExtenso = (iso: string) =>
   meio(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 
+export const dataPorExtensoLonga = (iso: string) =>
+  meio(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+
 export const dataCompleta = (iso: string) =>
   meio(iso).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });

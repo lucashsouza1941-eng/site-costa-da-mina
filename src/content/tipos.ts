@@ -17,7 +17,7 @@ export type Imagem = {
   origem?: string;
 };
 
-export type IconePilar = 'cultura' | 'educacao' | 'arte' | 'comunidade' | 'renda';
+export type IconePilar = 'cultura' | 'educacao' | 'arte' | 'comunidade' | 'renda' | 'territorio';
 
 export type Pilar = { titulo: string; texto: string; icone: IconePilar };
 

@@ -23,11 +23,11 @@ export const hero = {
 };
 
 export const pilares: Pilar[] = [
-  { titulo: 'Cultura e Identidade', texto: 'Valorização da nossa história e ancestralidade.', icone: 'cultura' },
-  { titulo: 'Educação e Formação', texto: 'Conhecimento como ferramenta de transformação.', icone: 'educacao' },
-  { titulo: 'Arte e Território', texto: 'A arte que revitaliza e dá vida para a comunidade.', icone: 'arte' },
-  { titulo: 'Comunidade e Pertencimento', texto: 'Pessoas que constroem juntas, mais fortes.', icone: 'comunidade' },
-  { titulo: 'Geração de Renda', texto: 'Novos caminhos e oportunidades reais.', icone: 'renda' },
+  // Pilares enviados pelo Instituto (substituem os do design aprovado).
+  { titulo: 'Ponte de conexão cultural', texto: 'Elos históricos e identitários entre o Brasil e o Oeste Africano.', icone: 'territorio' },
+  { titulo: 'Resgate da memória', texto: 'Preservação da herança, das tradições e das raízes da Costa da Mina.', icone: 'cultura' },
+  { titulo: 'Valorização da ancestralidade', texto: 'Promoção do conhecimento sobre a história e o legado afro-brasileiro.', icone: 'comunidade' },
+  { titulo: 'Educação e pesquisa', texto: 'Difusão científica e cultural sobre as trocas transatlânticas.', icone: 'educacao' },
 ];
 
 export const impactoQualitativo = [

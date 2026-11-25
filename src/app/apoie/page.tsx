@@ -3,7 +3,6 @@ import { CabecaPagina, Prosa } from '@/components/layout/CabecaPagina';
 import { Botao } from '@/components/ui/Botao';
 import { Icone, type NomeIcone } from '@/components/ui/Icone';
 import { Rotulo } from '@/components/ui/Rotulo';
-import { Pendente } from '@/components/ui/Desenvolvimento';
 import { instituto, linkWhatsApp } from '@/content/instituto';
 import { imagem } from '@/content/acervo';
 import { listarProjetos } from '@/lib/conteudo';
@@ -77,7 +76,6 @@ export default function PaginaApoie() {
                 Enviar e-mail
               </Botao>
             </div>
-            <Pendente id="pix-validacao" />
           </div>
         </div>
       </section>

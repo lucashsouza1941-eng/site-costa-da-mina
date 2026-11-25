@@ -65,7 +65,8 @@ export async function telaFormTurma(tela: HTMLElement, id: string) {
     sb.from('cursos').select('id, nome').eq('ativo', true).order('nome'),
     nova ? Promise.resolve({ data: null }) : sb.from('turmas').select('*').eq('id', id).single(),
   ]);
-  const t: Turma = existente.data ?? { vagas: 20, status: 'rascunho' };
+  // Idade mínima padrão definida pelo Instituto: 16 anos (pode mudar por turma).
+  const t: Turma = existente.data ?? { vagas: 20, status: 'rascunho', idade_minima: 16 };
 
   if (!cursos?.length) {
     tela.replaceChildren(el('h2', {}, 'Nova turma'), el('p', {}, 'Cadastre um curso antes de criar turmas.'), link('#cursos', 'Ir para Cursos', 'botao'));

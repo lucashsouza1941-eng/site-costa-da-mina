@@ -41,7 +41,6 @@ export default function PaginaContato() {
               </li>
             ))}
           </ul>
-          <Pendente id="whatsapp" />
           <Pendente id="outras-redes" />
         </div>
       </section>
@@ -56,8 +55,11 @@ export default function PaginaContato() {
             <p className="mt-1 text-white/85">
               {instituto.endereco.bairro} · {instituto.endereco.distrito} · {instituto.endereco.cidade} – {instituto.endereco.uf}
             </p>
-            <Pendente id="cep" />
-            <Pendente id="horario" />
+            <p className="mt-1 text-white/85">CEP {instituto.endereco.cep}</p>
+            <p className="mt-3 flex items-center gap-2 font-semibold">
+              <Icone nome="relogio" className="size-5 text-accent" />
+              Atendimento: {instituto.horario}
+            </p>
           </div>
           <Botao href={linkMapa} seta>
             Ver no mapa

@@ -7,7 +7,6 @@ import { Botao } from '@/components/ui/Botao';
 import { Icone } from '@/components/ui/Icone';
 import { Rotulo } from '@/components/ui/Rotulo';
 import { Coroa } from '@/components/ui/Ornamentos';
-import { Pendente } from '@/components/ui/Desenvolvimento';
 
 export function Apoie() {
   const foto = imagem('trancando-oficina-3');
@@ -63,7 +62,6 @@ export function Apoie() {
           <p className="mt-3 border-t border-border pt-3 text-[0.75rem] leading-snug text-muted">
             Sua doação ajuda a construir projetos, fortalecer nossa comunidade e criar novas oportunidades.
           </p>
-          <Pendente id="pix-validacao" />
         </div>
 
         <div className="relative flex items-center gap-5 pt-6 md:col-span-2 xl:col-span-1 xl:pt-8">

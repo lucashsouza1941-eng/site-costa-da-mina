@@ -2,7 +2,7 @@
 
 Novo site oficial do Instituto Costa da Mina (Cidade Ademar, Zona Sul de São Paulo), escrito do zero em **Next.js, React, TypeScript e Tailwind CSS**. Segue a imagem de design aprovada pela equipe. Não usa código, tema, plugin nem banco do WordPress anterior, que continua no ar até a aprovação final.
 
-> **Branch `next-js`:** reconstrução em andamento, por fases. A branch `main` ainda publica a versão anterior (Astro) no endereço temporário e só será substituída depois da aprovação.
+> A versão em Next.js está na `main` e é publicada no endereço provisório (GitHub Pages, sem indexação). O domínio oficial só é ligado depois da aprovação final.
 
 - **Design system:** [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)
 - **Conteúdo de referência do site anterior:** [docs/INVENTARIO.md](docs/INVENTARIO.md)

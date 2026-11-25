@@ -116,7 +116,7 @@ Sem credenciais reais neste documento. **Nunca** coloque a chave secreta (servic
 
 ### 1. Supabase
 
-1. Crie uma conta em supabase.com e um projeto. Região recomendada: **South America (São Paulo)**. Guarde a senha do banco num gerenciador de senhas.
+1. Crie uma conta em supabase.com e um projeto. Região: **South America (São Paulo)**, obrigatória: o Instituto aprovou e a Política de Privacidade diz que os dados ficam em São Paulo. Guarde a senha do banco num gerenciador de senhas.
 2. **Authentication → Providers → Email:** mantenha e-mail e senha.
 3. **Authentication → Sign In / Providers:** **desative "Allow new users to sign up"**. Só a administração cria contas.
 4. **Authentication → URL Configuration:**

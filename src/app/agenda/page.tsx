@@ -2,7 +2,6 @@ import { CabecaPagina } from '@/components/layout/CabecaPagina';
 import { CartaoEvento } from '@/components/cards/CartaoEvento';
 import { Botao } from '@/components/ui/Botao';
 import { Icone } from '@/components/ui/Icone';
-import { Pendente } from '@/components/ui/Desenvolvimento';
 import { instituto } from '@/content/instituto';
 import { imagem } from '@/content/acervo';
 import { listarEventos } from '@/lib/conteudo';
@@ -45,7 +44,6 @@ export default function PaginaAgenda() {
               </Botao>
             </div>
           )}
-          <Pendente id="trancando-agenda" />
         </div>
       </section>
     </main>
