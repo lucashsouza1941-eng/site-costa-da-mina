@@ -1,10 +1,10 @@
-// Fluxo do módulo de cursos no navegador, contra o Supabase falso
-// (tests/apoio/supabase-falso.mjs). Rodado por: npm run e2e:cursos
+// Fluxo do módulo de cursos no navegador, contra o Neon falso
+// (tests/apoio/neon-falso.mjs). Rodado por: npm run e2e:cursos
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { prepararAmbiente, esperar, esperarHidratacao } from '../e2e/apoio.mjs';
 
-const SUPABASE = 'http://localhost:54321';
+const NEON = 'http://localhost:54321';
 let amb;
 let codigo;
 
@@ -77,7 +77,7 @@ test('o mesmo WhatsApp não se inscreve duas vezes na turma', async () => {
 });
 
 test('turma cheia: nova inscrição entra na lista de espera', async () => {
-  await fetch(`${SUPABASE}/dev/lotar`);
+  await fetch(`${NEON}/dev/lotar`);
   const p = await amb.novaPagina({ largura: 1280 });
   await p.goto(amb.url + '/cursos/', { waitUntil: 'networkidle0' });
   await p.waitForSelector('[data-form]:not([hidden])');
@@ -88,12 +88,12 @@ test('turma cheia: nova inscrição entra na lista de espera', async () => {
 
 test('presença: sem chamada aberta não registra; com chamada, confirma e recusa duplicada', async () => {
   const p = await amb.novaPagina({ largura: 375 });
-  await fetch(`${SUPABASE}/dev/fechar-chamada`);
+  await fetch(`${NEON}/dev/fechar-chamada`);
   await p.goto(amb.url + '/presenca/', { waitUntil: 'networkidle0' });
   await p.waitForFunction(() => document.querySelector('[data-estado]').textContent.includes('Não existe chamada'));
   assert.equal(await p.$eval('[data-form]', (f) => f.hidden), true);
 
-  await fetch(`${SUPABASE}/dev/abrir-chamada`);
+  await fetch(`${NEON}/dev/abrir-chamada`);
   await p.click('[data-atualizar]');
   await p.waitForSelector('[data-form]:not([hidden])');
   await p.type('#identificador', codigo.toLowerCase().replaceAll('-', ' '));
@@ -105,19 +105,19 @@ test('presença: sem chamada aberta não registra; com chamada, confirma e recus
   await p.type('#identificador', '11 96666-1234');
   await p.click('[data-form] button[type="submit"]');
   await p.waitForFunction(() => document.querySelector('[data-resultado]').textContent.includes('já estava registrada'));
-  await fetch(`${SUPABASE}/dev/fechar-chamada`);
+  await fetch(`${NEON}/dev/fechar-chamada`);
   await p.close();
 });
 
 test('lista de espera não confirma presença', async () => {
-  await fetch(`${SUPABASE}/dev/abrir-chamada`);
+  await fetch(`${NEON}/dev/abrir-chamada`);
   const p = await amb.novaPagina({ largura: 375 });
   await p.goto(amb.url + '/presenca/', { waitUntil: 'networkidle0' });
   await p.waitForSelector('[data-form]:not([hidden])');
   await p.type('#identificador', '(11) 95555-0000');
   await p.click('[data-form] button[type="submit"]');
   await p.waitForFunction(() => document.querySelector('[data-resultado]').textContent.includes('Não encontramos uma inscrição confirmada'));
-  await fetch(`${SUPABASE}/dev/fechar-chamada`);
+  await fetch(`${NEON}/dev/fechar-chamada`);
   await p.close();
 });
 

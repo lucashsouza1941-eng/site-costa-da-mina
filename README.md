@@ -35,7 +35,7 @@ Roda checagem de tipos, testes de banco/regras/conteúdo, build estático em `ou
 npm run e2e:cursos
 ```
 
-Testa o módulo de cursos de ponta a ponta (inscrição, lista de espera, presença, painel) contra um Supabase falso local, com o SQL real da migração. No fim, refaz o build normal.
+Testa o módulo de cursos de ponta a ponta (inscrição, lista de espera, presença, painel) contra um Neon falso local (a função real com o SQL real da migração). No fim, refaz o build normal.
 
 ```bash
 npm start
@@ -71,7 +71,7 @@ src/
   lib/conteudo.ts   única porta de leitura do conteúdo (pronta para CMS ou /admin)
   lib/imagens/      loader de imagens para a exportação estática
   modulos/cursos/   módulo de inscrições e chamada (scripts montados pelo AtivarModulo)
-supabase/           banco, regras, RLS e Edge Functions do módulo de cursos
+neon/               banco (migrações, RLS) e Neon Function do módulo de cursos
 tests/              banco (PGlite), regras, conteúdo; tests/build verifica o out/;
                     tests/e2e e tests/e2e-cursos rodam no navegador
 ```

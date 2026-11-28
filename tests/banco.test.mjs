@@ -9,7 +9,7 @@ import {
   criarAula,
   inscrever,
   comoPublico,
-  comoServico,
+  comoDono,
   comoEquipe,
   falhaCom,
 } from './apoio/banco.mjs';
@@ -26,7 +26,7 @@ before(async () => {
 });
 
 const presencaPublica = (identificador) =>
-  comoServico(db, 'select public.confirmar_presenca_publica($1) as r', [identificador]).then((r) => r[0].r);
+  comoDono(db, 'select public.confirmar_presenca_publica($1) as r', [identificador]).then((r) => r[0].r);
 
 const presencaDe = async (aula, codigo) =>
   (
@@ -116,7 +116,7 @@ describe('estados da turma', () => {
   test('o site público só enxerga turmas com inscrições abertas', async () => {
     const aberta = await criarTurma(db, { nome: 'Visível' });
     const rascunho = await criarTurma(db, { nome: 'Oculta', status: 'rascunho' });
-    const ids = (await comoPublico(db, 'select id from public.turmas_publicas()')).map((r) => r.id);
+    const ids = (await comoDono(db, 'select id from public.turmas_publicas()')).map((r) => r.id);
     assert.ok(ids.includes(aberta));
     assert.ok(!ids.includes(rascunho));
   });
@@ -124,7 +124,7 @@ describe('estados da turma', () => {
   test('turmas_publicas não devolve dados pessoais', async () => {
     const turma = await criarTurma(db, { vagas: 3 });
     await inscrever(db, turma);
-    const linha = (await comoPublico(db, 'select * from public.turmas_publicas() where id = $1', [turma]))[0];
+    const linha = (await comoDono(db, 'select * from public.turmas_publicas() where id = $1', [turma]))[0];
     assert.equal(linha.vagas_restantes, 2);
     for (const campo of ['nome', 'whatsapp', 'email', 'codigo', 'bairro']) assert.ok(!(campo in linha), campo);
   });
@@ -212,7 +212,7 @@ describe('chamada pelo QR Code', () => {
     const r = await inscrever(db, turma);
     await db.query('update public.aulas set chamada_aberta_em = null, chamada_fecha_em = null');
     await falhaCom(presencaPublica(r.codigo), 'SEM_CHAMADA');
-    assert.equal((await comoPublico(db, 'select public.chamada_disponivel() as d'))[0].d, false);
+    assert.equal((await comoDono(db, 'select public.chamada_disponivel() as d'))[0].d, false);
   });
 
   test('chamada aberta: confirma pelo código e pelo WhatsApp', async () => {
@@ -221,7 +221,7 @@ describe('chamada pelo QR Code', () => {
     const a = await inscrever(db, turma);
     const b = await inscrever(db, turma, { whatsapp: '(11) 94444-3333' });
     await comoEquipe(db, professora, 'select public.abrir_chamada($1, 15)', [aula]);
-    assert.equal((await comoPublico(db, 'select public.chamada_disponivel() as d'))[0].d, true);
+    assert.equal((await comoDono(db, 'select public.chamada_disponivel() as d'))[0].d, true);
 
     const viaCodigo = await presencaPublica(a.codigo.toLowerCase().replaceAll('-', ' '));
     assert.equal(viaCodigo.confirmadas.length, 1);
@@ -380,6 +380,9 @@ describe('permissões e proteção de dados', () => {
     );
     await assert.rejects(comoPublico(db, "select public.confirmar_presenca_publica('CDM-AAAA-AAAA')"), /permission denied/);
     await assert.rejects(comoPublico(db, "select public.marcar_presenca(gen_random_uuid(), gen_random_uuid(), 'presente')"), /permission denied/);
+    // nem as consultas públicas: elas só passam pela Neon Function
+    await assert.rejects(comoPublico(db, 'select * from public.turmas_publicas()'), /permission denied/);
+    await assert.rejects(comoPublico(db, 'select public.chamada_disponivel()'), /permission denied/);
   });
 
   test('conta logada sem vínculo com a equipe não vê nada nem age', async () => {
@@ -468,13 +471,13 @@ describe('permissões e proteção de dados', () => {
   });
 
   test('só a administração adiciona pessoas à equipe', async () => {
-    await db.query("insert into auth.users (email) values ('nova.professora@teste')");
+    await db.query(`insert into neon_auth."user" (email) values ('nova.professora@teste')`);
     await falhaCom(
       comoEquipe(db, coordenacao, "select public.adicionar_membro('nova.professora@teste', 'Nova', 'professora')"),
       'SEM_PERMISSAO',
     );
     await comoEquipe(db, admin, "select public.adicionar_membro('Nova.Professora@teste', 'Nova', 'professora')");
-    const m = (await db.query("select e.funcao from public.equipe e join auth.users u on u.id = e.user_id where u.email = 'nova.professora@teste'")).rows[0];
+    const m = (await db.query(`select e.funcao from public.equipe e join neon_auth."user" u on u.id = e.user_id where u.email = 'nova.professora@teste'`)).rows[0];
     assert.equal(m.funcao, 'professora');
     await falhaCom(comoEquipe(db, admin, "select public.adicionar_membro('ninguem@teste', 'X', 'admin')"), 'CONTA_INEXISTENTE');
   });
@@ -491,7 +494,7 @@ describe('permissões e proteção de dados', () => {
   });
 
   test('limite de tentativas das Edge Functions', async () => {
-    const tentar = () => comoServico(db, "select public.registrar_tentativa('teste', 'hash-ip', 3, 600) as ok").then((r) => r[0].ok);
+    const tentar = () => comoDono(db, "select public.registrar_tentativa('teste', 'hash-ip', 3, 600) as ok").then((r) => r[0].ok);
     assert.deepEqual([await tentar(), await tentar(), await tentar(), await tentar()], [true, true, true, false]);
     await assert.rejects(comoPublico(db, "select public.registrar_tentativa('teste', 'x', 3, 600)"), /permission denied/);
   });

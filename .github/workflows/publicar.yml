@@ -35,7 +35,7 @@ jobs:
         run: npm run typecheck
       - name: Banco, regras, conteúdo e acervo
         run: npm test
-      - name: Módulo de cursos no navegador (Supabase falso)
+      - name: Módulo de cursos no navegador (Neon falso)
         run: npm run e2e:cursos
 
   build:
@@ -57,9 +57,9 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Módulo de cursos: só valores públicos (Settings → Variables).
-          # A chave de serviço do Supabase NUNCA entra aqui.
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
+          # Senhas do banco e segredos da Neon Function NUNCA entram aqui.
+          NEXT_PUBLIC_NEON_URL: ${{ vars.PUBLIC_NEON_URL }}
+          NEXT_PUBLIC_CURSOS_API: ${{ vars.PUBLIC_CURSOS_API }}
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
       - name: Verificar o site gerado
         run: node --test tests/build/*.test.mjs

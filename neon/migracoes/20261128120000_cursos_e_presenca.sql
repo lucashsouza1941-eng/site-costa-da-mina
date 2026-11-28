@@ -1,15 +1,18 @@
 -- =====================================================================
 -- Instituto Costa da Mina · cursos, inscrições e lista de chamada
 --
+-- Banco: Neon (Postgres), com Managed Better Auth e Data API.
+--
 -- Princípios:
--- * O público (papel `anon`) não lê nem grava tabelas. Só pode chamar
---   turmas_publicas() e chamada_disponivel(), que não devolvem dados
---   pessoais.
--- * Inscrição e confirmação de presença públicas passam pelas Edge
---   Functions (captcha + limite de tentativas) e chamam funções que só o
---   papel `service_role` pode executar.
--- * A equipe usa o papel `authenticated` e enxerga apenas o que a sua
---   função permite (RLS). A professora não vê WhatsApp nem e-mail.
+-- * O público não acessa o banco. As páginas públicas falam só com a Neon
+--   Function "cursos" (neon/funcoes/cursos), que conecta como dono do banco
+--   e chama apenas turmas_publicas(), chamada_disponivel(),
+--   inscrever_publico(), confirmar_presenca_publica() e
+--   registrar_tentativa(), com captcha e limite de tentativas.
+-- * O papel `anonymous` da Data API não recebe nenhuma permissão.
+-- * A equipe entra pelo Managed Better Auth e usa o papel `authenticated`
+--   da Data API; enxerga apenas o que a sua função permite (RLS). A
+--   professora não vê WhatsApp nem e-mail.
 -- * Toda alteração fica no histórico (autor, data, motivo).
 -- =====================================================================
 
@@ -39,10 +42,10 @@ create type public.metodo_presenca as enum ('qr_codigo', 'qr_whatsapp', 'manual'
 -- Tabelas
 -- ---------------------------------------------------------------------
 
--- Usuários administrativos. A conta de login fica em auth.users (Supabase
--- Auth); esta tabela diz quem é da equipe e com qual função.
+-- Usuários administrativos. A conta de login fica em neon_auth."user"
+-- (Managed Better Auth); esta tabela diz quem é da equipe e com qual função.
 create table public.equipe (
-  user_id uuid primary key references auth.users (id) on delete cascade,
+  user_id uuid primary key references neon_auth."user" (id) on delete cascade,
   nome text not null check (char_length(btrim(nome)) between 2 and 120),
   funcao public.funcao_equipe not null,
   ativo boolean not null default true,
@@ -98,9 +101,9 @@ create table public.aulas (
   hora_fim time,
   chamada_aberta_em timestamptz,
   chamada_fecha_em timestamptz,
-  chamada_aberta_por uuid references auth.users (id) on delete set null,
+  chamada_aberta_por uuid references neon_auth."user" (id) on delete set null,
   chamada_encerrada_em timestamptz,
-  chamada_encerrada_por uuid references auth.users (id) on delete set null,
+  chamada_encerrada_por uuid references neon_auth."user" (id) on delete set null,
   criado_em timestamptz not null default now(),
   atualizado_em timestamptz not null default now(),
   constraint aulas_horario check (hora_inicio is null or hora_fim is null or hora_fim > hora_inicio),
@@ -154,9 +157,9 @@ create table public.presencas (
   metodo public.metodo_presenca not null,
   registrado_em timestamptz not null default now(),
   -- null = registrado pela própria participante, pelo QR Code
-  registrado_por uuid references auth.users (id) on delete set null,
+  registrado_por uuid references neon_auth."user" (id) on delete set null,
   corrigido_em timestamptz,
-  corrigido_por uuid references auth.users (id) on delete set null,
+  corrigido_por uuid references neon_auth."user" (id) on delete set null,
   motivo_correcao text check (char_length(motivo_correcao) <= 500),
   constraint presencas_unica unique (aula_id, inscricao_id),
   constraint presencas_correcao_completa check (
@@ -180,7 +183,7 @@ create table public.historico (
 );
 create index historico_registro_idx on public.historico (tabela, registro_id);
 
--- Limite de tentativas das Edge Functions. Guarda só um hash, nunca o IP.
+-- Limite de tentativas da Neon Function. Guarda só um hash, nunca o IP.
 create table public.tentativas (
   id bigint generated always as identity primary key,
   acao text not null,
@@ -193,9 +196,20 @@ create index tentativas_busca_idx on public.tentativas (acao, chave, criado_em);
 -- Funções auxiliares de permissão
 -- ---------------------------------------------------------------------
 
+-- Usuário logado na Data API. Fora dela (Neon Function, SQL Editor) não há
+-- JWT e o resultado é null, o que conta como "sistema" no histórico.
+create function public.usuario_atual() returns uuid
+language plpgsql stable set search_path = public, pg_temp as $$
+begin
+  return auth.uid();
+exception when others then
+  return null;
+end
+$$;
+
 create function public.minha_funcao() returns public.funcao_equipe
 language sql stable security definer set search_path = public, pg_temp as $$
-  select funcao from public.equipe where user_id = auth.uid() and ativo
+  select funcao from public.equipe where user_id = public.usuario_atual() and ativo
 $$;
 
 create function public.eh_equipe() returns boolean
@@ -228,9 +242,9 @@ $$;
 create function public.registrar_historico() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
-  v_autor uuid := auth.uid();
+  v_autor uuid := public.usuario_atual();
   v_tipo text := coalesce(nullif(current_setting('app.origem', true), ''),
-                          case when auth.uid() is null then 'sistema' else 'equipe' end);
+                          case when public.usuario_atual() is null then 'sistema' else 'equipe' end);
   v_motivo text := nullif(current_setting('app.motivo', true), '');
   v_id uuid;
 begin
@@ -340,7 +354,7 @@ begin
 end
 $$;
 
--- Núcleo da inscrição, usado pelo site (via Edge Function) e pela equipe.
+-- Núcleo da inscrição, usado pelo site (via Neon Function) e pela equipe.
 create function public._inscrever(
   p_turma uuid,
   p_nome text,
@@ -445,7 +459,7 @@ begin
 end
 $$;
 
--- Público (somente via Edge Function, que roda como service_role).
+-- Público (somente via Neon Function, que conecta como dono do banco).
 create function public.inscrever_publico(
   p_turma uuid,
   p_nome text,
@@ -658,7 +672,7 @@ begin
   end if;
   v_fecha := now() + make_interval(mins => p_minutos);
   update public.aulas
-     set chamada_aberta_em = now(), chamada_fecha_em = v_fecha, chamada_aberta_por = auth.uid(),
+     set chamada_aberta_em = now(), chamada_fecha_em = v_fecha, chamada_aberta_por = public.usuario_atual(),
          chamada_encerrada_em = null, chamada_encerrada_por = null
    where id = p_aula;
   return v_fecha;
@@ -672,7 +686,7 @@ begin
     perform public.falhar('SEM_PERMISSAO');
   end if;
   update public.aulas
-     set chamada_encerrada_em = now(), chamada_encerrada_por = auth.uid()
+     set chamada_encerrada_em = now(), chamada_encerrada_por = public.usuario_atual()
    where id = p_aula and chamada_aberta_em is not null and chamada_encerrada_em is null;
 end
 $$;
@@ -683,7 +697,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select exists (select 1 from public.aulas a where public.chamada_esta_aberta(a))
 $$;
 
--- Público, via Edge Function: a participante confirma a própria presença.
+-- Público, via Neon Function: a participante confirma a própria presença.
 create function public.confirmar_presenca_publica(p_identificador text) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -777,7 +791,7 @@ begin
   if not found then
     perform set_config('app.motivo', coalesce(v_motivo, 'Chamada manual'), true);
     insert into public.presencas (aula_id, inscricao_id, status, metodo, registrado_por)
-    values (p_aula, p_inscricao, p_status, 'manual', auth.uid());
+    values (p_aula, p_inscricao, p_status, 'manual', public.usuario_atual());
     return;
   end if;
 
@@ -791,7 +805,7 @@ begin
   end if;
   perform set_config('app.motivo', v_motivo, true);
   update public.presencas
-     set status = p_status, corrigido_em = now(), corrigido_por = auth.uid(), motivo_correcao = v_motivo
+     set status = p_status, corrigido_em = now(), corrigido_por = public.usuario_atual(), motivo_correcao = v_motivo
    where id = v_existente.id;
 end
 $$;
@@ -857,7 +871,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 
 -- ---------------------------------------------------------------------
--- Limite de tentativas (Edge Functions)
+-- Limite de tentativas (Neon Function)
 -- ---------------------------------------------------------------------
 
 create function public.registrar_tentativa(p_acao text, p_chave text, p_limite integer, p_janela_segundos integer)
@@ -929,7 +943,7 @@ begin
 end
 $$;
 
--- Admin vincula à equipe uma conta já criada no Supabase Auth.
+-- Admin vincula à equipe uma conta já criada no login do Neon.
 create function public.adicionar_membro(p_email text, p_nome text, p_funcao public.funcao_equipe) returns uuid
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -938,7 +952,7 @@ begin
   if not public.eh_admin() then
     perform public.falhar('SEM_PERMISSAO');
   end if;
-  select id into v_id from auth.users where lower(email) = lower(btrim(p_email));
+  select id into v_id from neon_auth."user" where lower(email) = lower(btrim(p_email));
   if v_id is null then
     perform public.falhar('CONTA_INEXISTENTE');
   end if;
@@ -965,7 +979,7 @@ alter table public.tentativas enable row level security;
 create policy equipe_ler on public.equipe for select to authenticated using (public.eh_equipe());
 create policy equipe_admin_inserir on public.equipe for insert to authenticated with check (public.eh_admin());
 create policy equipe_admin_alterar on public.equipe for update to authenticated using (public.eh_admin()) with check (public.eh_admin());
-create policy equipe_admin_excluir on public.equipe for delete to authenticated using (public.eh_admin() and user_id <> auth.uid());
+create policy equipe_admin_excluir on public.equipe for delete to authenticated using (public.eh_admin() and user_id <> public.usuario_atual());
 
 create policy cursos_ler on public.cursos for select to authenticated using (public.eh_equipe());
 create policy cursos_inserir on public.cursos for insert to authenticated with check (public.pode_gerir());
@@ -997,9 +1011,9 @@ create policy historico_ler on public.historico for select to authenticated usin
 -- Privilégios: tira tudo do público e devolve só o necessário
 -- ---------------------------------------------------------------------
 
-revoke all on all tables in schema public from anon, authenticated;
-revoke all on all sequences in schema public from anon, authenticated;
-revoke execute on all functions in schema public from public, anon, authenticated;
+revoke all on all tables in schema public from anonymous, authenticated;
+revoke all on all sequences in schema public from anonymous, authenticated;
+revoke execute on all functions in schema public from public, anonymous, authenticated;
 
 -- equipe autenticada: tabelas sob RLS
 grant select on public.equipe, public.cursos, public.turmas, public.aulas, public.participantes,
@@ -1010,7 +1024,7 @@ grant insert, update, delete on public.turmas, public.aulas to authenticated;
 grant select on public.v_inscricoes, public.lista_espera, public.v_presencas, public.v_turmas to authenticated;
 
 -- funções que o RLS e as visões precisam avaliar
-grant execute on function public.minha_funcao(), public.eh_equipe(), public.pode_gerir(), public.eh_admin(),
+grant execute on function public.usuario_atual(), public.minha_funcao(), public.eh_equipe(), public.pode_gerir(), public.eh_admin(),
                          public.status_efetivo(public.turmas), public.chamada_esta_aberta(public.aulas)
   to authenticated;
 
@@ -1029,12 +1043,7 @@ grant execute on function
   public.adicionar_membro(text, text, public.funcao_equipe)
   to authenticated;
 
--- público: só leitura sem dados pessoais
-grant execute on function public.turmas_publicas(), public.chamada_disponivel() to anon, authenticated;
-
--- Edge Functions (service_role): inscrição e presença públicas + limite de tentativas
-grant execute on function
-  public.inscrever_publico(uuid, text, date, text, text, text, text, boolean, text),
-  public.confirmar_presenca_publica(text),
-  public.registrar_tentativa(text, text, integer, integer)
-  to service_role;
+-- Público e Neon Function: nada a conceder. A Function conecta como dono do
+-- banco (DATABASE_URL), que já pode executar inscrever_publico(),
+-- confirmar_presenca_publica(), registrar_tentativa(), turmas_publicas() e
+-- chamada_disponivel(). O papel `anonymous` fica sem nenhum acesso.

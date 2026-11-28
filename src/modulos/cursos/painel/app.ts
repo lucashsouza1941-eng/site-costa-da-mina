@@ -1,5 +1,5 @@
 // Painel: login, controle de acesso e navegação entre telas.
-import { cursosConfigurado } from '../lib/config';
+import { painelConfigurado } from '../lib/config';
 import { el } from '../lib/dom';
 import { NOMES_FUNCAO, avisar, definirAlvoAviso, ehAdmin, podeGerir, sb, sessao, textoDoErro, type Membro } from './comum';
 import { telaTurmas, telaTurma, telaFormTurma } from './turmas';
@@ -11,7 +11,7 @@ import { telaHistorico } from './historico';
 /** Liga o painel (chamado a cada montagem da página). */
 export function montar() {
   const raiz = document.querySelector<HTMLElement>('[data-painel]');
-  if (!raiz || !cursosConfigurado || raiz.dataset.montado) return;
+  if (!raiz || !painelConfigurado || raiz.dataset.montado) return;
   raiz.dataset.montado = 'sim';
   iniciar(raiz);
 }
@@ -38,7 +38,9 @@ function iniciar(raiz: HTMLElement) {
     if (error) {
       erroLogin.textContent = 'E-mail ou senha incorretos.';
       formLogin.querySelector<HTMLInputElement>('#login-senha')?.focus();
+      return;
     }
+    await entrar();
   });
 
   raiz.querySelector('[data-esqueci]')!.addEventListener('click', async () => {
@@ -47,7 +49,8 @@ function iniciar(raiz: HTMLElement) {
       erroLogin.textContent = 'Digite seu e-mail acima e toque de novo em "Esqueci a senha".';
       return;
     }
-    await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
+    // O link do e-mail volta para esta página com ?token=… (ver tokenDeSenha).
+    await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split(/[?#]/)[0] });
     // mesma resposta exista ou não a conta (não revela quem é da equipe)
     avisar('Se o e-mail estiver cadastrado, você vai receber um link para criar uma nova senha.', 'sucesso');
   });
@@ -60,13 +63,19 @@ function iniciar(raiz: HTMLElement) {
       erro.textContent = 'A senha precisa ter pelo menos 10 caracteres.';
       return;
     }
-    const { error } = await sb.auth.updateUser({ password: senha });
-    if (error) {
-      erro.textContent = textoDoErro(error);
+    if (!tokenDeSenha) {
+      erro.textContent = 'O link para criar a senha expirou. Peça um novo em "Esqueci a senha".';
       return;
     }
-    avisar('Senha alterada.', 'sucesso');
-    await entrar();
+    const { error } = await sb.auth.getBetterAuthInstance().resetPassword({ newPassword: senha, token: tokenDeSenha });
+    if (error) {
+      erro.textContent = 'O link para criar a senha expirou ou já foi usado. Peça um novo em "Esqueci a senha".';
+      return;
+    }
+    tokenDeSenha = null;
+    formSenha.reset();
+    mostrar('login');
+    avisar('Senha criada. Entre com o seu e-mail e a nova senha.', 'sucesso');
   });
 
   raiz.querySelector('[data-sair]')!.addEventListener('click', async () => {
@@ -76,20 +85,36 @@ function iniciar(raiz: HTMLElement) {
     mostrar('login');
   });
 
-  let recuperando = false;
+  // Link de "Esqueci a senha": o login do Neon devolve a pessoa para cá com
+  // ?token=…. O token sai do endereço na hora (não fica no histórico).
+  const parametros = new URLSearchParams(location.search);
+  let tokenDeSenha = parametros.get('token');
+  if (tokenDeSenha) {
+    parametros.delete('token');
+    const resto = parametros.toString();
+    history.replaceState(null, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
+  }
+
   sb.auth.onAuthStateChange((evento) => {
-    if (evento === 'PASSWORD_RECOVERY') {
-      recuperando = true;
-      mostrar('senha');
-    } else if (evento === 'SIGNED_IN' && !recuperando && !sessao.membro) {
-      entrar();
-    } else if (evento === 'SIGNED_OUT') {
+    if (evento === 'SIGNED_OUT') {
+      sessao.membro = null;
+      tela.replaceChildren();
       mostrar('login');
     }
   });
 
+  let entrando = false;
   async function entrar() {
-    recuperando = false;
+    if (entrando || sessao.membro) return;
+    entrando = true;
+    try {
+      await carregarMembro();
+    } finally {
+      entrando = false;
+    }
+  }
+
+  async function carregarMembro() {
     const { data: usuario } = await sb.auth.getUser();
     if (!usuario.user) return mostrar('login');
     const { data, error } = await sb.from('equipe').select('user_id, nome, funcao, ativo').eq('user_id', usuario.user.id).maybeSingle();
@@ -156,9 +181,12 @@ function iniciar(raiz: HTMLElement) {
 
   window.addEventListener('hashchange', rotear);
 
-  sb.auth.getSession().then(({ data }) => {
-    if (location.hash.includes('type=recovery')) return; // o evento PASSWORD_RECOVERY cuida disso
-    if (data.session) entrar();
-    else mostrar('login');
-  });
+  if (tokenDeSenha) {
+    mostrar('senha');
+    return;
+  }
+  sb.auth
+    .getSession()
+    .then(({ data }) => (data.session ? entrar() : mostrar('login')))
+    .catch(() => mostrar('login'));
 }

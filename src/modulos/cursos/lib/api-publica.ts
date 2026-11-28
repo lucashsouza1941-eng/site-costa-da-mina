@@ -1,11 +1,6 @@
-// Chamadas públicas ao Supabase, sem a biblioteca completa (página leve).
-import { supabaseUrl, supabaseChave } from './config';
-
-const cabecalhos = () => ({
-  apikey: supabaseChave,
-  Authorization: `Bearer ${supabaseChave}`,
-  'Content-Type': 'application/json',
-});
+// Chamadas públicas à Neon Function "cursos", sem biblioteca (página leve).
+// O público nunca fala com o banco diretamente.
+import { cursosApi } from './config';
 
 export type TurmaPublica = {
   id: string;
@@ -25,14 +20,14 @@ export type TurmaPublica = {
   vagas_restantes: number;
 };
 
-async function rpc<T>(nome: string): Promise<T> {
-  const r = await fetch(`${supabaseUrl}/rest/v1/rpc/${nome}`, { method: 'POST', headers: cabecalhos(), body: '{}' });
-  if (!r.ok) throw new Error(`rpc ${nome}: ${r.status}`);
+async function consultar<T>(rota: string): Promise<T> {
+  const r = await fetch(`${cursosApi}/${rota}`, { headers: { Accept: 'application/json' } });
+  if (!r.ok) throw new Error(`${rota}: ${r.status}`);
   return r.json();
 }
 
-export const turmasAbertas = () => rpc<TurmaPublica[]>('turmas_publicas');
-export const chamadaDisponivel = () => rpc<boolean>('chamada_disponivel');
+export const turmasAbertas = () => consultar<TurmaPublica[]>('turmas');
+export const chamadaDisponivel = () => consultar<boolean>('chamada');
 
 export type RespostaFuncao = { ok: boolean; codigo?: string; mensagem?: string; campos?: Record<string, string> } & Record<
   string,
@@ -41,9 +36,9 @@ export type RespostaFuncao = { ok: boolean; codigo?: string; mensagem?: string; 
 
 export async function chamarFuncao(nome: 'inscricao' | 'presenca', corpo: unknown): Promise<RespostaFuncao> {
   try {
-    const r = await fetch(`${supabaseUrl}/functions/v1/${nome}`, {
+    const r = await fetch(`${cursosApi}/${nome}`, {
       method: 'POST',
-      headers: cabecalhos(),
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(corpo),
     });
     return await r.json();

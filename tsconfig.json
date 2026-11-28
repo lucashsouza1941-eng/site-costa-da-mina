@@ -36,13 +36,11 @@
     "src/**/*.tsx",
     ".next/types/**/*.ts",
     "next.config.ts",
+    "neon/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "out",
-    "supabase/functions/inscricao",
-    "supabase/functions/presenca",
-    "supabase/functions/_compartilhado/http.ts"
+    "out"
   ]
 }

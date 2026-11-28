@@ -2,7 +2,7 @@
 
 // Liga os scripts do módulo de cursos (escritos em TypeScript sem framework)
 // depois que a página estática é montada. Cada script procura seus elementos
-// pelos atributos data-* e não roda se o Supabase não estiver configurado.
+// pelos atributos data-* e não roda se o Neon não estiver configurado.
 import { useEffect } from 'react';
 
 const scripts = {

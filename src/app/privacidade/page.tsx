@@ -2,7 +2,7 @@ import { CabecaPagina } from '@/components/layout/CabecaPagina';
 import { Pendente } from '@/components/ui/Desenvolvimento';
 import { instituto, enderecoCompleto } from '@/content/instituto';
 import { secoesPrivacidade } from '@/content/privacidade';
-import { VERSAO_POLITICA } from '../../../supabase/functions/_compartilhado/regras';
+import { VERSAO_POLITICA } from '@/modulos/cursos/lib/regras';
 import { metadados } from '@/lib/seo';
 
 export const metadata = metadados({
@@ -71,8 +71,9 @@ export default function PaginaPrivacidade() {
               nunca é publicada no site. Toda alteração feita pela equipe fica registrada com data, responsável e motivo.
             </p>
             <p>
-              <strong>Serviços utilizados:</strong> os dados ficam em um banco de dados contratado de um provedor de nuvem (Supabase), em servidor localizado em São
-              Paulo.
+              <strong>Serviços utilizados:</strong> os dados ficam em um banco de dados contratado de um provedor de nuvem (Neon), em
+              servidor localizado nos Estados Unidos. Por isso, há transferência internacional dos dados, feita com o seu consentimento
+              e com as medidas de segurança descritas nesta política.
               Para impedir envios automáticos, o formulário usa uma verificação anti-robô (Cloudflare Turnstile), que pode tratar dados
               técnicos de navegação, como o endereço IP. Para limitar tentativas repetidas, guardamos por até um dia apenas um código
               cifrado derivado do endereço IP, nunca o endereço em si.

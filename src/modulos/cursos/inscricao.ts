@@ -1,7 +1,7 @@
 // Formulário público de inscrição.
 import { cursosConfigurado } from './lib/config';
 import { chamarFuncao, turmasAbertas, type TurmaPublica } from './lib/api-publica';
-import { validarInscricao, mensagemDe } from '../../../supabase/functions/_compartilhado/regras';
+import { validarInscricao, mensagemDe } from './lib/regras';
 import { el, formatarData, formatarDataHora } from './lib/dom';
 
 declare global {

@@ -1,7 +1,7 @@
 // Página aberta pelo QR Code: confirma presença só com chamada aberta.
 import { cursosConfigurado } from './lib/config';
 import { chamadaDisponivel, chamarFuncao } from './lib/api-publica';
-import { mensagemDe, normalizarCodigo, normalizarWhatsapp } from '../../../supabase/functions/_compartilhado/regras';
+import { mensagemDe, normalizarCodigo, normalizarWhatsapp } from './lib/regras';
 import { el, formatarHora } from './lib/dom';
 
 /** Liga a página de presença (chamado a cada montagem da página). */

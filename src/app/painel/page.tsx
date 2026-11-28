@@ -1,9 +1,9 @@
 // Painel da equipe (sem link no site, noindex). A página é estática e não
-// contém dados: tudo vem do Supabase depois do login, filtrado pelo RLS.
+// contém dados: tudo vem do Neon (Data API) depois do login, filtrado pelo RLS.
 import QRCode from 'qrcode';
 import { Pendente } from '@/components/ui/Desenvolvimento';
 import { AtivarModulo } from '@/modulos/cursos/Ativar';
-import { cursosConfigurado } from '@/modulos/cursos/lib/config';
+import { painelConfigurado } from '@/modulos/cursos/lib/config';
 import { urlAbsoluta } from '@/lib/site';
 import { metadados } from '@/lib/seo';
 import '@/modulos/cursos/estilos/modulo.css';
@@ -21,7 +21,7 @@ export default async function PaginaPainel() {
 
   return (
     <main id="conteudo" className="modulo-cursos">
-      <section className="painel container-site" data-painel data-configurado={cursosConfigurado ? 'sim' : 'nao'}>
+      <section className="painel container-site" data-painel data-configurado={painelConfigurado ? 'sim' : 'nao'}>
         <h1 className="painel__titulo font-display uppercase" tabIndex={-1}>
           Painel da equipe
         </h1>
@@ -29,10 +29,10 @@ export default async function PaginaPainel() {
         <div className="painel__aviso" data-aviso role="status" aria-live="polite" />
         <Pendente id="contas-cursos" />
 
-        {!cursosConfigurado && (
+        {!painelConfigurado && (
           <div className="aviso">
             <h2>Painel ainda não configurado</h2>
-            <p>Falta ligar o site ao Supabase. Veja o passo a passo em docs/CURSOS.md.</p>
+            <p>Falta ligar o site ao Neon. Veja o passo a passo em docs/CURSOS.md.</p>
           </div>
         )}
 

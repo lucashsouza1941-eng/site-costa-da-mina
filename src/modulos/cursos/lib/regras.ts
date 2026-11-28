@@ -3,7 +3,7 @@
 // O banco valida tudo de novo; isto serve para dar retorno rápido e claro.
 
 /** Versão da Política de Privacidade aceita no formulário. */
-export const VERSAO_POLITICA = '2026-10-03';
+export const VERSAO_POLITICA = '2026-11-28';
 
 export type DadosInscricao = {
   turma: string;

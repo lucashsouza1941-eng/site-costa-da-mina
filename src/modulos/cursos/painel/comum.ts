@@ -1,15 +1,18 @@
 // Peças compartilhadas pelas telas do painel.
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { supabaseChave, supabaseUrl } from '../lib/config';
+import { createClient } from '@neon/neon-js/supabase';
+import { neonUrl, painelConfigurado } from '../lib/config';
 import { el } from '../lib/dom';
-import { gerarCsv, mensagemDe } from '../../../../supabase/functions/_compartilhado/regras';
+import { gerarCsv, mensagemDe } from '../lib/regras';
 
 export type Funcao = 'admin' | 'coordenacao' | 'professora';
 export type Membro = { user_id: string; nome: string; funcao: Funcao };
 
-export const sb: SupabaseClient = createClient(supabaseUrl || 'http://invalido.local', supabaseChave || 'x', {
-  auth: { persistSession: true, autoRefreshToken: true, storageKey: 'icm-painel' },
-});
+// Login (Managed Better Auth) e Data API do Neon, com a API compatível com o
+// supabase-js. O endereço vem do build. Sem ele o cliente não é criado (o
+// SDK já consulta a sessão ao nascer) e o painel nem é montado.
+const criarCliente = () => createClient(neonUrl);
+type Cliente = ReturnType<typeof criarCliente>;
+export const sb: Cliente = painelConfigurado ? criarCliente() : (null as unknown as Cliente);
 
 export const sessao: { membro: Membro | null } = { membro: null };
 
@@ -60,11 +63,11 @@ const MENSAGENS_EQUIPE: Record<string, string> = {
   DURACAO_INVALIDA: 'A chamada deve durar entre 5 e 180 minutos.',
   INSCRICAO_FORA_DA_TURMA: 'Esta inscrição não pertence à turma da aula.',
   WHATSAPP_EM_USO: 'Este WhatsApp já pertence a outra participante.',
-  CONTA_INEXISTENTE: 'Não há conta com este e-mail. Crie o usuário no Supabase (Authentication → Users) antes.',
+  CONTA_INEXISTENTE: 'Não há conta com este e-mail. Crie a conta no Neon (Auth → Users) antes.',
   TURMA_FINALIZADA: 'A turma está concluída ou cancelada.',
 };
 
-/** Traduz erros do Supabase em frases para a equipe. */
+/** Traduz erros do banco e do login em frases para a equipe. */
 export function textoDoErro(erro: { message?: string; code?: string } | null | undefined): string {
   if (!erro) return 'Algo deu errado.';
   const codigo = erro.message ?? '';

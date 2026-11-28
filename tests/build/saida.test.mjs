@@ -43,7 +43,7 @@ test('nenhum segredo e nenhuma imagem carregada do site antigo', () => {
   for (const arquivo of textos) {
     const c = readFileSync(arquivo, 'utf8');
     const nome = relative(out, arquivo);
-    assert.doesNotMatch(c, /sb_secret_[A-Za-z0-9_-]{8,}|SUPABASE_SERVICE_ROLE_KEY|TURNSTILE_SECRET_KEY|SAL_TENTATIVAS/, nome);
+    assert.doesNotMatch(c, /postgres(ql)?:\/\/[^\s"']*:[^\s"']*@|npg_[A-Za-z0-9]{8,}|DATABASE_URL|TURNSTILE_SECRET_KEY|SAL_TENTATIVAS/, nome);
     assert.doesNotMatch(c, /institutocostadamina\.com\.br\/wp-content/, `${nome}: hotlink do site antigo`);
   }
 });

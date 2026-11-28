@@ -54,7 +54,7 @@ export async function telaEquipe(tela: HTMLElement) {
   };
   const form = el('form', { class: 'form cartao-painel', novalidate: '' }, [
     el('h3', {}, 'Adicionar pessoa à equipe'),
-    el('p', {}, 'Primeiro convide a conta no Supabase (Authentication → Users → Invite user). Depois informe o mesmo e-mail aqui.'),
+    el('p', {}, 'Primeiro crie a conta da pessoa no Neon (Auth → Users → Add user). Depois informe o mesmo e-mail aqui.'),
     el('div', { class: 'grade-form' }, [
       campo('eq-email', 'E-mail da conta', c.email),
       campo('eq-nome', 'Nome', c.nome),

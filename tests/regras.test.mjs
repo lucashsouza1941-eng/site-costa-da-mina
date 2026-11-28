@@ -10,7 +10,7 @@ import {
   gerarCsv,
   statusHttp,
   mensagemDe,
-} from '../supabase/functions/_compartilhado/regras.ts';
+} from '../src/modulos/cursos/lib/regras.ts';
 
 const valido = {
   turma: '1b4e28ba-2fa1-11d2-883f-0016d3cca427',

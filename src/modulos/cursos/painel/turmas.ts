@@ -1,6 +1,6 @@
 // Turmas: lista, formulário e detalhe (inscrições, espera, aulas, exportação).
 import { el, formatarData, formatarDataHora } from '../lib/dom';
-import { VERSAO_POLITICA, validarInscricao } from '../../../../supabase/functions/_compartilhado/regras';
+import { VERSAO_POLITICA, validarInscricao } from '../lib/regras';
 import {
   NOMES_PRESENCA,
   NOMES_METODO,

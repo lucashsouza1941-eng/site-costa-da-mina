@@ -55,9 +55,9 @@ export const pendencias = [
   },
   {
     id: 'contas-cursos',
-    assunto: 'Contas do módulo de cursos (Supabase e Cloudflare Turnstile)',
+    assunto: 'Contas do módulo de cursos (Neon e Cloudflare Turnstile)',
     situacao:
-      'O Instituto quer as inscrições online; a secretária Juliana acompanha a criação das contas. Falta criar o projeto no Supabase (região São Paulo), aplicar a migração, publicar as Edge Functions, criar o site no Turnstile e o primeiro usuário administrador (passo a passo em docs/CURSOS.md). Até lá, as páginas mostram "nenhuma inscrição aberta".',
+      'O Instituto quer as inscrições online; a secretária Juliana acompanha a criação das contas. O módulo foi migrado para o Neon (plano gratuito; o Supabase gratuito já está no limite de 2 projetos da conta). Falta criar o projeto no Neon (EUA), aplicar a migração, publicar a função "cursos", criar o site no Turnstile e o primeiro usuário administrador (passo a passo em docs/CURSOS.md). Até lá, as páginas mostram "nenhuma inscrição aberta".',
     onde: '/cursos/, /presenca/ e /painel/',
   },
   {
