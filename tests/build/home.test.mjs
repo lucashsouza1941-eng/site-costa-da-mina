@@ -12,7 +12,15 @@ test('cabeçalho: logo com nome acessível, menu completo e "Doe agora"', () => 
   assert.match(html, /aria-label="Instituto Costa da Mina, página inicial"/);
   const nav = html.match(/<nav aria-label="Principal"[\s\S]*?<\/nav>/)?.[0] ?? '';
   const itens = [...nav.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
-  assert.deepEqual(itens, ['Início', 'Instituto', 'Projetos', 'Impacto', 'Agenda', 'Notícias', 'Galeria', 'Apoie', 'Contato']);
+  const menu = ['Início', 'Instituto', 'Projetos', 'Impacto', 'Agenda', 'Notícias', 'Galeria', 'Apoie', 'Contato'];
+  // Com o módulo de cursos configurado, "Cursos" vem por último e oculto
+  // (só aparece quando há turma aberta).
+  if (nav.includes('data-link-cursos')) {
+    assert.deepEqual(itens, [...menu, 'Cursos']);
+    assert.match(nav, /<li data-link-cursos="true" hidden=""><a[^>]*>Cursos/);
+  } else {
+    assert.deepEqual(itens, menu);
+  }
   assert.match(nav, /aria-current="page"[^>]*>Início|>Início<\/a>/);
   assert.match(html, new RegExp(`href="${base}/apoie/"[^>]*>Doe agora`));
 });

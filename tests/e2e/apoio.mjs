@@ -39,6 +39,23 @@ export async function prepararAmbiente() {
       });
       pagina.on('response', (r) => r.status() >= 400 && erros.push(`${r.status()}: ${r.url()}`));
       pagina.erros = erros;
+      // Build com o Neon configurado (como no GitHub Actions): o site chamaria
+      // a função e o login reais, que só aceitam o endereço publicado. Aqui o
+      // Neon responde "nenhuma turma, nenhuma chamada, ninguém logado".
+      await pagina.setRequestInterception(true);
+      pagina.on('request', (r) => {
+        const { hostname, pathname } = new URL(r.url());
+        if (!hostname.endsWith('.neon.tech')) return r.continue();
+        const cors = {
+          'Access-Control-Allow-Origin': r.headers().origin ?? '*',
+          'Access-Control-Allow-Credentials': 'true',
+          'Access-Control-Allow-Headers': r.headers()['access-control-request-headers'] ?? 'content-type',
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        };
+        if (r.method() === 'OPTIONS') return r.respond({ status: 204, headers: cors });
+        const corpo = pathname.endsWith('/turmas') ? '[]' : pathname.endsWith('/chamada') ? 'false' : 'null';
+        return r.respond({ status: 200, headers: cors, contentType: 'application/json', body: corpo });
+      });
       return pagina;
     },
     async encerrar() {

@@ -122,11 +122,14 @@ Sem credenciais reais neste documento. **Nunca** coloque a senha do banco (`DATA
 2. **Postgres database → Data API:** ative, usando o **Managed Better Auth**. Isso cria o login (schema `neon_auth`), os papéis `authenticated` e `anonymous` e a função `auth.uid()` que o RLS usa.
 3. **Auth → Configuration:** em *Trusted domains*, inclua o endereço do site (temporário por enquanto), para o link de "Esqueci a senha" voltar ao `/painel/`.
 4. Aplique a migração: **SQL Editor** → cole o arquivo de `neon/migracoes/` e execute.
-5. Publique a função `cursos` (Neon CLI):
+5. Publique a função `cursos` com a Neon CLI, **na pasta deste projeto** (o `link` grava `.neon` e `.env.local` na pasta atual; os dois ficam fora do Git). O console não tem tela de variáveis: elas vão no próprio deploy, todas juntas a cada vez.
    ```bash
-   neon functions deploy cursos --src neon/funcoes/cursos/index.ts
+   npx neonctl@latest auth
+   npx neonctl@latest link --project-id <id do projeto> --branch-id <id da branch>
+   npx neonctl@latest function deploy cursos --src neon/funcoes/cursos/index.ts \
+     --env ORIGENS_PERMITIDAS=... --env SAL_TENTATIVAS=... --env TURNSTILE_SECRET_KEY=...
    ```
-6. Defina as variáveis da função (**Functions → cursos → Environment variables**):
+6. Variáveis da função (passo 5):
 
    | Variável | Valor |
    | --- | --- |

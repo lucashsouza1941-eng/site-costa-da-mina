@@ -11,3 +11,4 @@ Thumbs.db
 # imagens: originais baixados (cache) e variantes geradas no build
 .cache/
 public/_img/
+.neon

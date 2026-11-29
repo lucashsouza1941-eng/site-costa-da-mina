@@ -57,7 +57,7 @@ export const pendencias = [
     id: 'contas-cursos',
     assunto: 'Contas do módulo de cursos (Neon e Cloudflare Turnstile)',
     situacao:
-      'O Instituto quer as inscrições online; a secretária Juliana acompanha a criação das contas. O módulo foi migrado para o Neon (plano gratuito; o Supabase gratuito já está no limite de 2 projetos da conta). Falta criar o projeto no Neon (EUA), aplicar a migração, publicar a função "cursos", criar o site no Turnstile e o primeiro usuário administrador (passo a passo em docs/CURSOS.md). Até lá, as páginas mostram "nenhuma inscrição aberta".',
+      'O Instituto quer as inscrições online; a secretária Juliana acompanha a criação das contas. O módulo foi migrado para o Neon (plano gratuito; o Supabase gratuito já está no limite de 2 projetos da conta). Neon (EUA) e Turnstile prontos em 28/11/2026: banco, login, função "cursos" e anti-robô no ar. Falta definir e criar o primeiro usuário administrador do painel (passo a passo em docs/CURSOS.md). Enquanto não houver turma aberta, as páginas mostram "nenhuma inscrição aberta".',
     onde: '/cursos/, /presenca/ e /painel/',
   },
   {
