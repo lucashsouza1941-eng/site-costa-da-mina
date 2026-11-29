@@ -153,15 +153,12 @@ test('navegação interna: cards levam às páginas dos projetos e a trilha volt
   await p.close();
 });
 
-test('módulo de cursos sem configuração: tudo oculto e avisos honestos', async () => {
+test('sem turma aberta, o link para o app de cursos fica oculto', async () => {
   const p = await amb.novaPagina({ largura: 1280 });
   await p.goto(amb.url + '/', { waitUntil: 'networkidle0' });
-  const linkCursosVisivel = await p.evaluate(() => [...document.querySelectorAll('a[href$="/cursos/"]')].some((a) => a.offsetParent !== null));
-  assert.equal(linkCursosVisivel, false, 'nenhum link visível para /cursos/');
-  await p.goto(amb.url + '/cursos/', { waitUntil: 'networkidle0' });
-  assert.match(await p.$eval('[data-estado]', (e) => e.textContent), /Nenhuma inscrição aberta/);
-  await p.goto(amb.url + '/presenca/', { waitUntil: 'networkidle0' });
-  assert.match(await p.$eval('[data-estado]', (e) => e.textContent), /Não existe chamada disponível/);
+  await esperar(500);
+  const visivel = await p.evaluate(() => [...document.querySelectorAll('[data-link-cursos]')].some((li) => !li.hidden));
+  assert.equal(visivel, false, 'nenhum link "Cursos" visível');
   await p.close();
 });
 

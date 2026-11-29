@@ -54,18 +54,11 @@ export const pendencias = [
     onde: 'Rodapé e Contato',
   },
   {
-    id: 'contas-cursos',
-    assunto: 'Contas do módulo de cursos (Neon e Cloudflare Turnstile)',
-    situacao:
-      'O Instituto quer as inscrições online; a secretária Juliana acompanha a criação das contas. O módulo foi migrado para o Neon (plano gratuito; o Supabase gratuito já está no limite de 2 projetos da conta). Neon (EUA) e Turnstile prontos em 28/11/2026: banco, login, função "cursos" e anti-robô no ar. Falta definir e criar o primeiro usuário administrador do painel (passo a passo em docs/CURSOS.md). Enquanto não houver turma aberta, as páginas mostram "nenhuma inscrição aberta".',
-    onde: '/cursos/, /presenca/ e /painel/',
-  },
-  {
     id: 'menores-cursos',
     assunto: 'Autorização de responsável para 16 e 17 anos',
     situacao:
       'Idade mínima definida: 16 anos (já é o padrão de toda turma nova no painel). Falta decidir se quem tem 16 ou 17 anos precisa de autorização de um responsável para se inscrever.',
-    onde: 'Formulário de inscrição',
+    onde: 'Formulário de inscrição (app de cursos, repositório cursos-costa-da-mina)',
   },
   {
     id: 'privacidade-data',

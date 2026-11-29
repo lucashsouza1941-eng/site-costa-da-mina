@@ -10,7 +10,7 @@ import { Logo } from './Logo';
 import { MenuCelular } from './MenuCelular';
 import { NavPrincipal } from './NavPrincipal';
 import { AtivarModulo } from '@/modulos/cursos/Ativar';
-import { cursosConfigurado } from '@/modulos/cursos/lib/config';
+import { appCursosUrl, cursosConfigurado } from '@/modulos/cursos/lib/config';
 
 function montarIndiceDeBusca(): ItemBusca[] {
   const paginas: ItemBusca[] = menuPrincipal
@@ -39,7 +39,7 @@ export function Cabecalho() {
         <Logo className="h-9 xs:h-11 lg:h-[3.4rem]" prioridade />
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <NavPrincipal itens={menuPrincipal} linkCursos={cursosConfigurado} className="gap-4 text-[0.875rem] xl:gap-6 xl:text-[0.95rem]" />
+          <NavPrincipal itens={menuPrincipal} linkCursos={cursosConfigurado ? appCursosUrl : undefined} className="gap-4 text-[0.875rem] xl:gap-6 xl:text-[0.95rem]" />
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -53,7 +53,7 @@ export function Cabecalho() {
           <div className="lg:hidden">
             <MenuCelular
               itens={menuPrincipal}
-              linkCursos={cursosConfigurado}
+              linkCursos={cursosConfigurado ? appCursosUrl : undefined}
               logo={<Logo tom="branco" className="h-full" />}
               redes={redes}
               indiceBusca={indice}

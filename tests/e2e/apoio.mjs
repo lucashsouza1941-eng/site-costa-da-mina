@@ -39,9 +39,9 @@ export async function prepararAmbiente() {
       });
       pagina.on('response', (r) => r.status() >= 400 && erros.push(`${r.status()}: ${r.url()}`));
       pagina.erros = erros;
-      // Build com o Neon configurado (como no GitHub Actions): o site chamaria
-      // a função e o login reais, que só aceitam o endereço publicado. Aqui o
-      // Neon responde "nenhuma turma, nenhuma chamada, ninguém logado".
+      // Build com o link do app de cursos configurado (como no GitHub Actions):
+      // o site perguntaria à função real, que só aceita o endereço publicado.
+      // Aqui o Neon responde "nenhuma turma aberta".
       await pagina.setRequestInterception(true);
       pagina.on('request', (r) => {
         const { hostname, pathname } = new URL(r.url());
@@ -92,5 +92,4 @@ export async function rolarTudo(pagina) {
 export const PAGINAS = [
   '/', '/instituto/', '/projetos/', '/projetos/beco-da-mina/', '/projetos/trancando-o-futuro/', '/projetos/tranca-amiga/',
   '/projetos/sarau-trancado/', '/agenda/', '/noticias/', '/galeria/', '/apoie/', '/contato/', '/privacidade/', '/termos/',
-  '/cursos/', '/presenca/', '/painel/',
 ];

@@ -1,8 +1,7 @@
 import { CabecaPagina } from '@/components/layout/CabecaPagina';
 import { Pendente } from '@/components/ui/Desenvolvimento';
 import { instituto, enderecoCompleto } from '@/content/instituto';
-import { secoesPrivacidade } from '@/content/privacidade';
-import { VERSAO_POLITICA } from '@/modulos/cursos/lib/regras';
+import { VERSAO_POLITICA, secoesPrivacidade } from '@/content/privacidade';
 import { metadados } from '@/lib/seo';
 
 export const metadata = metadados({

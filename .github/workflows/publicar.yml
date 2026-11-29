@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   testes:
-    name: Tipos, testes e fluxo de cursos
+    name: Tipos e testes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,10 +33,8 @@ jobs:
       - run: npm ci
       - name: Tipos
         run: npm run typecheck
-      - name: Banco, regras, conteúdo e acervo
+      - name: Conteúdo e acervo
         run: npm test
-      - name: Módulo de cursos no navegador (Neon falso)
-        run: npm run e2e:cursos
 
   build:
     name: Build e testes do site gerado
@@ -56,11 +54,10 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          # Módulo de cursos: só valores públicos (Settings → Variables).
-          # Senhas do banco e segredos da Neon Function NUNCA entram aqui.
-          NEXT_PUBLIC_NEON_URL: ${{ vars.PUBLIC_NEON_URL }}
+          # Link "Cursos" para o app de cursos (repositório cursos-costa-da-mina):
+          # só valores públicos (Settings → Variables).
           NEXT_PUBLIC_CURSOS_API: ${{ vars.PUBLIC_CURSOS_API }}
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_CURSOS_APP_URL: ${{ vars.PUBLIC_CURSOS_APP_URL }}
       - name: Verificar o site gerado
         run: node --test tests/build/*.test.mjs
         env:

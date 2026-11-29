@@ -1,4 +1,4 @@
-// Páginas internas e módulo de cursos no site exportado (Fase 6).
+// Páginas internas e link do app de cursos no site exportado (Fase 6).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -21,7 +21,7 @@ const paginas = [];
 test('todas as páginas internas foram geradas', () => {
   for (const p of [
     'instituto', 'projetos', 'projetos/beco-da-mina', 'projetos/trancando-o-futuro', 'projetos/tranca-amiga', 'projetos/sarau-trancado',
-    'agenda', 'noticias', 'galeria', 'apoie', 'contato', 'privacidade', 'termos', 'cursos', 'presenca', 'painel',
+    'agenda', 'noticias', 'galeria', 'apoie', 'contato', 'privacidade', 'termos',
   ]) {
     assert.ok(existsSync(join(out, p, 'index.html')), `faltou /${p}/`);
   }
@@ -97,34 +97,15 @@ test('privacidade traz o texto oficial e a seção dos cursos', () => {
   assert.match(p, /Não pedimos CPF, RG/);
 });
 
-// --------------------------------------------------- módulo de cursos
+// --------------------------------------------------- link do app de cursos
 
-test('módulo de cursos fora da navegação, do sitemap e dos buscadores', () => {
-  const sitemap = ler('sitemap.xml');
-  for (const p of ['/cursos/', '/presenca/', '/painel/']) assert.ok(!sitemap.includes(p), p);
+test('inscrições, presença e painel ficam no app separado, não no site', () => {
+  for (const p of ['cursos', 'presenca', 'painel']) assert.ok(!existsSync(join(out, p)), `${p}/ não pode existir no site`);
   for (const { nome, html } of paginas) {
+    // o único link para o app é o item "Cursos", que começa oculto
     for (const li of html.match(/<li[^>]*data-link-cursos[^>]*>/g) ?? []) assert.match(li, /\shidden/, `${nome}: link de cursos visível`);
-    const linksCursos = (html.match(/<a[^>]+href="[^"]*\/cursos\/"/g) ?? []).length;
-    const itensOcultos = (html.match(/data-link-cursos/g) ?? []).length;
-    assert.ok(linksCursos <= itensOcultos, `${nome}: link para /cursos/ fora do item oculto`);
-    assert.doesNotMatch(html, /<a[^>]+href="[^"]*\/(presenca|painel)\/"/, `${nome} aponta para presença/painel`);
+    const linksApp = (html.match(/<a[^>]+href="[^"]*cursos-costa-da-mina[^"]*"/g) ?? []).length;
+    assert.ok(linksApp <= (html.match(/data-link-cursos/g) ?? []).length, `${nome}: link para o app fora do item oculto`);
+    assert.doesNotMatch(html, /<a[^>]+href="[^"]*\/(cursos|presenca|painel)\/"/, `${nome} aponta para página de cursos dentro do site`);
   }
-});
-
-test('formulário de inscrição: rótulos, erros ligados, consentimento, sem CPF/RG', () => {
-  const c = ler('cursos/index.html');
-  for (const id of ['nome', 'nascimento', 'whatsapp', 'email', 'bairro', 'disponibilidade', 'consentimento']) {
-    assert.match(c, new RegExp(`<label[^>]*for="${id}"`), `rótulo de ${id}`);
-    assert.match(c, new RegExp(`aria-describedby="[^"]*erro-${id}`), `erro ligado a ${id}`);
-  }
-  assert.match(c, /Para que usamos seus dados/);
-  assert.match(c, /class="armadilha"/);
-  assert.doesNotMatch(c.replace(/<script[\s\S]*?<\/script>/g, ''), /\bCPF\b|\bRG\b/);
-});
-
-test('presença: formulário começa oculto; painel tem QR Code da página de presença', () => {
-  assert.match(ler('presenca/index.html'), /<form[^>]*data-form[^>]*hidden/);
-  const painel = ler('painel/index.html');
-  assert.match(painel, /<svg[^>]*>[\s\S]*<path/);
-  assert.match(painel, /\/presenca\/<\/p>/);
 });

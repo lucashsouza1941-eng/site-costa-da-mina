@@ -4,7 +4,7 @@ Gerado por `npm run pendencias` a partir de `src/content/pendencias.ts`. Não ed
 
 Nada desta lista aparece no site publicado. Em `npm run dev`, cada item aparece como um aviso tracejado em vermelho (componente `<Pendente>`) no ponto da página onde a informação entraria.
 
-Total: **9**
+Total: **8**
 
 ## Fotos em alta resolução
 
@@ -36,16 +36,10 @@ Total: **9**
 - **Onde:** Rodapé e Contato
 - **Situação:** Resposta: "acho que só estas" (Instagram @instituto.costadamina e @sarau.trancado). Quem confirma com certeza é a Bê.
 
-## Contas do módulo de cursos (Neon e Cloudflare Turnstile)
-
-- **id:** `contas-cursos`
-- **Onde:** /cursos/, /presenca/ e /painel/
-- **Situação:** O Instituto quer as inscrições online; a secretária Juliana acompanha a criação das contas. O módulo foi migrado para o Neon (plano gratuito; o Supabase gratuito já está no limite de 2 projetos da conta). Neon (EUA) e Turnstile prontos em 28/11/2026: banco, login, função "cursos" e anti-robô no ar. Falta definir e criar o primeiro usuário administrador do painel (passo a passo em docs/CURSOS.md). Enquanto não houver turma aberta, as páginas mostram "nenhuma inscrição aberta".
-
 ## Autorização de responsável para 16 e 17 anos
 
 - **id:** `menores-cursos`
-- **Onde:** Formulário de inscrição
+- **Onde:** Formulário de inscrição (app de cursos, repositório cursos-costa-da-mina)
 - **Situação:** Idade mínima definida: 16 anos (já é o padrão de toda turma nova no painel). Falta decidir se quem tem 16 ou 17 anos precisa de autorização de um responsável para se inscrever.
 
 ## Data de atualização da Política de Privacidade

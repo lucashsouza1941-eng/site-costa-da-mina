@@ -15,11 +15,12 @@ type Props = {
   logo: ReactNode;
   redes: { rotulo: string; href: string; icone: 'instagram' | 'whatsapp' | 'email' }[];
   indiceBusca: ItemBusca[];
-  linkCursos?: boolean;
+  /** endereço do app de cursos; o item só aparece com turma aberta */
+  linkCursos?: string;
 };
 
 /** Menu do celular e tablet: <dialog> nativo (fecha com Esc e prende o foco). */
-export function MenuCelular({ itens, logo, redes, indiceBusca, linkCursos = false }: Props) {
+export function MenuCelular({ itens, logo, redes, indiceBusca, linkCursos }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const fechar = useRef<HTMLButtonElement>(null);
   const caminho = usePathname() ?? '/';
@@ -90,9 +91,9 @@ export function MenuCelular({ itens, logo, redes, indiceBusca, linkCursos = fals
               })}
               {linkCursos && (
                 <li data-link-cursos hidden>
-                  <Link href="/cursos/" onClick={() => dialogo.current?.close()} className="block py-1.5 font-display text-[2.1rem] leading-tight font-extrabold text-white uppercase hover:text-accent">
+                  <a href={linkCursos} className="block py-1.5 font-display text-[2.1rem] leading-tight font-extrabold text-white uppercase hover:text-accent">
                     Cursos
-                  </Link>
+                  </a>
                 </li>
               )}
             </ul>

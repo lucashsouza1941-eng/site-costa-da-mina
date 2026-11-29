@@ -1,6 +1,10 @@
 // Política de Privacidade publicada pelo Instituto no site anterior
 // (texto oficial, mantido). A seção sobre os cursos foi acrescentada para o
-// módulo de inscrições (docs/CURSOS.md).
+// app de inscrições (repositório cursos-costa-da-mina, docs/CURSOS.md).
+
+/** Versão desta política. O app de cursos guarda a versão aceita em cada
+ * inscrição: ao mudar o texto, atualize aqui e em VERSAO_POLITICA no app. */
+export const VERSAO_POLITICA = '2026-11-28';
 export type SecaoPrivacidade = { titulo: string; paragrafos?: string[]; lista?: string[]; depois?: string[] };
 
 export const secoesPrivacidade: SecaoPrivacidade[] = [

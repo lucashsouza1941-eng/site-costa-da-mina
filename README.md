@@ -9,7 +9,7 @@ Novo site oficial do Instituto Costa da Mina (Cidade Ademar, Zona Sul de São Pa
 - **O que falta confirmar:** [docs/PENDENCIAS.md](docs/PENDENCIAS.md)
 - **Imagens (acervo oficial, origem de cada arquivo, o que falta):** [docs/IMAGENS.md](docs/IMAGENS.md)
 - **SEO, performance e acessibilidade (medições):** [docs/QUALIDADE.md](docs/QUALIDADE.md)
-- **Módulo de cursos (inscrições e chamada):** [docs/CURSOS.md](docs/CURSOS.md)
+- **Cursos (inscrições e chamada):** app separado, no repositório `cursos-costa-da-mina` ([docs/CURSOS.md](docs/CURSOS.md) explica a ligação com o site)
 
 ## Como rodar
 
@@ -29,13 +29,7 @@ Abre em http://localhost:3000, com a vitrine do design system em `/design-system
 npm run verificar
 ```
 
-Roda checagem de tipos, testes de banco/regras/conteúdo, build estático em `out/`, verificação do HTML gerado e os testes no navegador (`npm run e2e`). Os testes de navegador usam o Chrome ou o Edge já instalado (ou `CHROME_PATH`).
-
-```bash
-npm run e2e:cursos
-```
-
-Testa o módulo de cursos de ponta a ponta (inscrição, lista de espera, presença, painel) contra um Neon falso local (a função real com o SQL real da migração). No fim, refaz o build normal.
+Roda checagem de tipos, testes de conteúdo e acervo, build estático em `out/`, verificação do HTML gerado e os testes no navegador (`npm run e2e`). Os testes de navegador usam o Chrome ou o Edge já instalado (ou `CHROME_PATH`).
 
 ```bash
 npm start
@@ -70,21 +64,20 @@ src/
   content/          dados tipados: instituto, home, projetos, coleções, pendências
   lib/conteudo.ts   única porta de leitura do conteúdo (pronta para CMS ou /admin)
   lib/imagens/      loader de imagens para a exportação estática
-  modulos/cursos/   módulo de inscrições e chamada (scripts montados pelo AtivarModulo)
-neon/               banco (migrações, RLS) e Neon Function do módulo de cursos
+  modulos/cursos/   link "Cursos" do cabeçalho (aparece só com turma aberta no app de cursos)
 tests/              banco (PGlite), regras, conteúdo; tests/build verifica o out/;
-                    tests/e2e e tests/e2e-cursos rodam no navegador
+                    tests/e2e roda no navegador
 ```
 
 - **Exportação estática** (`output: 'export'`) para o GitHub Pages. As imagens otimizadas (AVIF/WebP) são geradas no build, porque o Pages não roda o otimizador do Next.
-- **Server Components por padrão;** Client Components só onde há interação (menu do celular, galeria, módulo de cursos).
+- **Server Components por padrão;** Client Components só onde há interação (menu do celular, galeria, link de cursos).
 - **Conteúdo de demonstração** tem `exemplo: true` e nunca é publicado.
 - **Marcadores `<Placeholder>` e `<Pendente>`** só existem em desenvolvimento.
 - **Páginas `*.dev.tsx`** (como a vitrine do design system) não entram no build de produção.
 
 ## Publicação
 
-O workflow [.github/workflows/publicar.yml](.github/workflows/publicar.yml) roda tipos, testes, o fluxo de cursos no navegador, build, verificação do HTML e testes no navegador com o caminho base do Pages, e só então publica `out/` no GitHub Pages a cada push na `main`. Enquanto o endereço for temporário, todas as páginas levam `noindex` e o `robots.txt` bloqueia buscadores.
+O workflow [.github/workflows/publicar.yml](.github/workflows/publicar.yml) roda tipos, testes, build, verificação do HTML e testes no navegador com o caminho base do Pages, e só então publica `out/` no GitHub Pages a cada push na `main`. Enquanto o endereço for temporário, todas as páginas levam `noindex` e o `robots.txt` bloqueia buscadores.
 
 ### Ligar o domínio oficial (só depois da aprovação final)
 

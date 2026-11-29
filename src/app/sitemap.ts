@@ -4,8 +4,8 @@ import { urlAbsoluta } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-// Só páginas públicas. O módulo de cursos (/cursos/, /presenca/, /painel/)
-// fica fora de propósito, assim como a página técnica /noticias/em-breve/.
+// Só páginas públicas; a página técnica /noticias/em-breve/ fica fora de
+// propósito. Inscrições e presença ficam no app de cursos (outro endereço).
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixas = ['/', '/instituto/', '/projetos/', '/agenda/', '/noticias/', '/galeria/', '/apoie/', '/contato/', '/privacidade/', '/termos/'];
   return [

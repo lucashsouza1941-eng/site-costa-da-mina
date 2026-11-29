@@ -1,14 +1,10 @@
-// Configuração pública do módulo de cursos. Só valores feitos para o
-// navegador; nenhum segredo entra no build (há teste que verifica).
-// - NEXT_PUBLIC_NEON_URL: endereço do banco no Neon (https://ep-….neon.tech/neondb),
-//   usado pelo painel para o login (Managed Better Auth) e a Data API.
-// - NEXT_PUBLIC_CURSOS_API: endereço da Neon Function "cursos", usada pelas
-//   páginas públicas (turmas abertas, inscrição e presença).
-export const neonUrl = (process.env.NEXT_PUBLIC_NEON_URL ?? '').replace(/\/$/, '');
+// Link "Cursos" do cabeçalho. As inscrições, a presença e o painel ficam
+// num app separado (repositório cursos-costa-da-mina); o site só pergunta à
+// Neon Function "cursos" se há turma aberta e, se houver, mostra o link.
+// - NEXT_PUBLIC_CURSOS_API: endereço da Neon Function "cursos" (público).
+// - NEXT_PUBLIC_CURSOS_APP_URL: endereço do app de cursos.
 export const cursosApi = (process.env.NEXT_PUBLIC_CURSOS_API ?? '').replace(/\/$/, '');
-export const turnstileChave = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
+export const appCursosUrl = (process.env.NEXT_PUBLIC_CURSOS_APP_URL ?? 'https://lucashsouza1941-eng.github.io/cursos-costa-da-mina').replace(/\/$/, '') + '/';
 
-/** Páginas públicas (inscrição e presença) funcionam. */
+/** O link "Cursos" pode aparecer (há onde perguntar se existe turma aberta). */
 export const cursosConfigurado = Boolean(cursosApi);
-/** O painel da equipe funciona. */
-export const painelConfigurado = Boolean(neonUrl);

@@ -6,9 +6,6 @@
 import { useEffect } from 'react';
 
 const scripts = {
-  inscricao: () => import('./inscricao'),
-  presenca: () => import('./presenca'),
-  painel: () => import('./painel/app'),
   'link-cursos': () => import('./link-cursos'),
 } as const;
 

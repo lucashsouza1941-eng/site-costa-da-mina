@@ -34,8 +34,7 @@ for (const { nome, html } of publicas) {
   test(`${nome}: dados estruturados válidos`, () => {
     const dados = jsonLds(html);
     assert.ok(dados.some((d) => d['@type'] === 'NGO' && d.name === 'Instituto Costa da Mina'), 'Organization (NGO)');
-    // o painel (área restrita) não tem trilha de navegação
-    if (nome !== 'index.html' && nome !== 'painel/index.html') {
+    if (nome !== 'index.html') {
       const trilha = dados.find((d) => d['@type'] === 'BreadcrumbList');
       assert.ok(trilha, 'BreadcrumbList');
       assert.equal(trilha.itemListElement[0].name, 'Início');
