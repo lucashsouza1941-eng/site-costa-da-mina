@@ -63,14 +63,14 @@ export const pendencias = [
   {
     id: 'privacidade-data',
     assunto: 'Data de atualização da Política de Privacidade',
-    situacao: 'A definir com a secretária Juliana, na aprovação do texto.',
+    situacao: 'A definir quando o Lucas Henrique da Costa Souza aprovar o texto.',
     onde: 'Política de Privacidade',
   },
   {
     id: 'termos-revisao',
     assunto: 'Termos de Uso',
     situacao:
-      'A página /termos/ traz regras básicas escritas para o novo site. A secretária Juliana vai revisar e aprovar.',
+      'A página /termos/ traz regras básicas escritas para o novo site. Quem revisa e aprova é o Lucas Henrique da Costa Souza.',
     onde: '/termos/',
   },
 ] as const satisfies readonly Pendencia[];

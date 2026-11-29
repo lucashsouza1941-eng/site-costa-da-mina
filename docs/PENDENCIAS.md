@@ -46,10 +46,10 @@ Total: **8**
 
 - **id:** `privacidade-data`
 - **Onde:** Política de Privacidade
-- **Situação:** A definir com a secretária Juliana, na aprovação do texto.
+- **Situação:** A definir quando o Lucas Henrique da Costa Souza aprovar o texto.
 
 ## Termos de Uso
 
 - **id:** `termos-revisao`
 - **Onde:** /termos/
-- **Situação:** A página /termos/ traz regras básicas escritas para o novo site. A secretária Juliana vai revisar e aprovar.
+- **Situação:** A página /termos/ traz regras básicas escritas para o novo site. Quem revisa e aprova é o Lucas Henrique da Costa Souza.
