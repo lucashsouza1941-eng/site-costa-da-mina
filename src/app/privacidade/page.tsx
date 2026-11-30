@@ -51,7 +51,7 @@ export default function PaginaPrivacidade() {
             <h2 className={h2}>12. Inscrições nos cursos e lista de presença</h2>
             <p>Quando você se inscreve em um curso do Instituto, coletamos somente:</p>
             <ul className="mt-3 space-y-1">
-              <li>nome completo, data de nascimento, WhatsApp, bairro e disponibilidade de horário;</li>
+              <li>nome completo, data de nascimento, WhatsApp, bairro e a turma escolhida (com o dia e o horário dela);</li>
               <li>e-mail, apenas se você quiser informar;</li>
               <li>a data, o horário e a forma de cada registro de presença nas aulas.</li>
             </ul>
