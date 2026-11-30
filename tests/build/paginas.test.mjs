@@ -102,8 +102,8 @@ test('privacidade traz o texto oficial e a seção dos cursos', () => {
 test('inscrições, presença e painel ficam no app separado, não no site', () => {
   for (const p of ['cursos', 'presenca', 'painel']) assert.ok(!existsSync(join(out, p)), `${p}/ não pode existir no site`);
   for (const { nome, html } of paginas) {
-    // o único link para o app é o item "Cursos", que começa oculto
-    for (const li of html.match(/<li[^>]*data-link-cursos[^>]*>/g) ?? []) assert.match(li, /\shidden/, `${nome}: link de cursos visível`);
+    // links para o app ("Cursos" no menu, "Quero me inscrever" no Trançando o Futuro) começam ocultos
+    for (const li of html.match(/<(li|div)[^>]*data-link-cursos[^>]*>/g) ?? []) assert.match(li, /\shidden/, `${nome}: link de cursos visível`);
     const linksApp = (html.match(/<a[^>]+href="[^"]*cursos-costa-da-mina[^"]*"/g) ?? []).length;
     assert.ok(linksApp <= (html.match(/data-link-cursos/g) ?? []).length, `${nome}: link para o app fora do item oculto`);
     assert.doesNotMatch(html, /<a[^>]+href="[^"]*\/(cursos|presenca|painel)\/"/, `${nome} aponta para página de cursos dentro do site`);

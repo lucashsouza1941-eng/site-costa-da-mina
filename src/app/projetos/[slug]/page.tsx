@@ -16,6 +16,7 @@ import { video } from '@/content/acervo';
 import { buscarProjeto, listarEventos, listarProjetos } from '@/lib/conteudo';
 import { metadados } from '@/lib/seo';
 import { arquivo } from '@/lib/site';
+import { appCursosUrl, cursosConfigurado } from '@/modulos/cursos/lib/config';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -95,6 +96,14 @@ export default async function PaginaProjeto({ params }: Params) {
               ))}
             </dl>
             <div className="mt-6 grid gap-3">
+              {/* Só aparece com turma de inscrições abertas (módulo link-cursos). */}
+              {projeto.slug === 'trancando-o-futuro' && cursosConfigurado && (
+                <div data-link-cursos hidden className="grid">
+                  <Botao href={appCursosUrl} variante="amarelo" seta>
+                    Quero me inscrever
+                  </Botao>
+                </div>
+              )}
               <Botao href={linkWhatsApp(`Olá! Quero saber mais sobre o projeto ${projeto.nome}.`)} variante="roxo" seta>
                 Falar no WhatsApp
               </Botao>
