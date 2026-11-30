@@ -27,13 +27,6 @@ export const pendencias = [
     onde: 'Home inteira, projetos e galeria',
   },
   {
-    id: 'trancando-agenda',
-    assunto: 'Dia da semana do polo Subprefeitura (Trançando o Futuro)',
-    situacao:
-      'Confirmado em nov/2026: aulas móveis em dois polos. Casa de Cultura Cidade Ademar às terças, das 9h às 13h; Subprefeitura Cidade Ademar das 8h às 12h. Falta o dia da semana do polo Subprefeitura.',
-    onde: 'Projeto Trançando o Futuro',
-  },
-  {
     id: 'identificacao-pessoas',
     assunto: 'Nomes das pessoas nas fotos',
     situacao:

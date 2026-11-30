@@ -47,8 +47,8 @@ export const projetos: Projeto[] = [
     ],
     fichas: [
       { rotulo: 'Formato', valor: 'Oficinas gratuitas de tranças, com aulas móveis em dois polos' },
-      { rotulo: 'Casa de Cultura Cidade Ademar', valor: 'Terças-feiras, das 9h às 13h' },
-      { rotulo: 'Subprefeitura Cidade Ademar', valor: 'Das 8h às 12h' },
+      { rotulo: 'Casa de Cultura Cidade Ademar', valor: 'Domingos, das 10h às 12h' },
+      { rotulo: 'Subprefeitura Cidade Ademar', valor: 'Sextas-feiras, das 17h às 19h' },
       { rotulo: 'Parceria', valor: 'Casa de Cultura Cidade Ademar' },
       { rotulo: 'Para quem', valor: 'Comunidade, com atenção a pessoas em situação de vulnerabilidade' },
     ],

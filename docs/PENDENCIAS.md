@@ -4,19 +4,13 @@ Gerado por `npm run pendencias` a partir de `src/content/pendencias.ts`. Não ed
 
 Nada desta lista aparece no site publicado. Em `npm run dev`, cada item aparece como um aviso tracejado em vermelho (componente `<Pendente>`) no ponto da página onde a informação entraria.
 
-Total: **8**
+Total: **7**
 
 ## Fotos em alta resolução
 
 - **id:** `fotos-alta-resolucao`
 - **Onde:** Home inteira, projetos e galeria
 - **Situação:** O design aprovado pede fotos grandes (hero de 1920 px ou mais, Sobre, Beco, Impacto, Apoie, galeria). O site atual só tem recortes pequenos (lista completa em docs/IMAGENS.md). Resposta de nov/2026: "talvez"; as fotos foram enviadas por WhatsApp para a Bê na época, e vão procurar se ainda existem.
-
-## Dia da semana do polo Subprefeitura (Trançando o Futuro)
-
-- **id:** `trancando-agenda`
-- **Onde:** Projeto Trançando o Futuro
-- **Situação:** Confirmado em nov/2026: aulas móveis em dois polos. Casa de Cultura Cidade Ademar às terças, das 9h às 13h; Subprefeitura Cidade Ademar das 8h às 12h. Falta o dia da semana do polo Subprefeitura.
 
 ## Nomes das pessoas nas fotos
 
